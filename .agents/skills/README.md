@@ -1,12 +1,16 @@
 # Skill catalog
 
-Each skill is a repository-local Agent Skills package: a directory containing a standard `SKILL.md` with concise instructions. Skills are agent guidance, not executable software. If your coding tool does not discover `.agents/skills/` automatically, open the specific skill file explicitly.
+Each skill is a repository-local Agent Skills package: a directory containing a standard `SKILL.md` with concise instructions. Skills are agent guidance, not executable software. If your coding tool does not discover `.agents/skills/` automatically, open the specific skill file explicitly. Tool-specific setup and the full-kit installer are described in [agent onboarding](../../docs/agent-onboarding.md).
 
 ## Project workflow and software delivery
 
 - [`api-integrator`](api-integrator/SKILL.md) — Integrate an application with an external or internal API using explicit contracts, boundary validation, safe authentication, and resilient tests. Use when adding, changing, or troubleshooting an API client or endpoint.
+- [`cloudflare-deployment`](cloudflare-deployment/SKILL.md) — Prepare, validate, and safely deploy an existing app to Cloudflare Workers or Pages. Use when choosing a target, configuring Wrangler, managing environments/secrets, preparing a preview, or planning rollback.
 - [`devops-delivery`](devops-delivery/SKILL.md) — Prepare a safe, observable software delivery path covering configuration, CI, artifacts, deployment readiness, health checks, and rollback. Use when changing build/release workflows or preparing an application for a deployment.
+- [`backend-engineering`](backend-engineering/SKILL.md) — Implement or review server-side routes, business logic, authorization, data access, and failures. Use when an agreed requirement truly needs server-side behavior.
+- [`database-design`](database-design/SKILL.md) — Design persistent data models, constraints, migrations, and indexes. Use only when the app requirements call for persistent storage.
 - [`discord-bot-builder`](discord-bot-builder/SKILL.md) — Build or change a Discord app or bot using current official platform guidance, least privilege, secure interaction handling, and isolated testing. Use for slash commands, components, bot events, installation, or Discord integration work.
+- [`frontend-engineering`](frontend-engineering/SKILL.md) — Implement or refactor frontend components, routes, forms, client state, and browser behavior within the app's existing framework and design system.
 - [`mcp-server-builder`](mcp-server-builder/SKILL.md) — Build or review an MCP server with current SDK and transport guidance, deliberate tools/resources/prompts, safe approvals, and local Inspector testing. Use when exposing application capabilities to an MCP host or debugging an MCP server.
 - [`requirements-planner`](requirements-planner/SKILL.md) — Turn an unclear software request into a reviewable, testable scope with user stories, acceptance criteria, assumptions, and edge cases. Use before designing or implementing a feature when requirements need clarification or documentation.
 - [`security-and-secrets`](security-and-secrets/SKILL.md) — Reduce common security and credential-handling risks in application changes, integrations, and reviews. Use when touching authentication, authorization, input/output, personal data, dependencies, configuration, logs, or deployment secrets.
@@ -68,6 +72,6 @@ Each skill is a repository-local Agent Skills package: a directory containing a 
 - [`webhook-verification`](webhook-verification/SKILL.md) — Use when accepting external webhook requests that can trigger state changes or privileged actions.
 - [`zero-downtime-migrations`](zero-downtime-migrations/SKILL.md) — Use when schema changes must coexist with running application versions and service availability matters.
 
-## Install/discovery notes
+## Install and discovery
 
-The canonical source is this repository's `.agents/skills/` directory. Repository instructions in [`AGENTS.md`](../../AGENTS.md) and [`CLAUDE.md`](../../CLAUDE.md) point agents to the relevant skill. Discovery conventions vary across agent tools and can change; check the current official docs for your tool. Avoid copying every skill into a project when only a few are relevant.
+The canonical source is `.agents/skills/`; the generated `.claude/skills/` mirror is included for compatible tools. Use `python3 scripts/install_kit.py --target /path/to/app --dry-run` to preview copying the full library and project-doc starter files into an app. Run without `--dry-run` to copy only missing files. See [agent onboarding](../../docs/agent-onboarding.md) for per-tool setup, private-repository access, and Lovable's ZIP workflow. Discovery conventions can change; check the current official docs for the tool and explicitly open a `SKILL.md` when automatic discovery is uncertain.

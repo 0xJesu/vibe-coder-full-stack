@@ -1,43 +1,46 @@
 # Vibe Coder Full-Stack Kit
 
-A beginner-friendly learning path plus a reusable set of project instructions and coding-agent skills. The goal is not to make a beginner memorize every engineering term; it is to help an AI-assisted builder ask better questions, choose simple designs, test changes, and know when human review is needed.
+A practical, plain-language kit that helps non-technical builders use AI coding tools to plan, improve, test, and deploy small web applications. It gives agents a complete library of project skills and reusable reference material, while teaching learners to choose only the parts that fit their app.
+
+## One repository link
+
+**Repository:** [github.com/0xJesu/vibe-coder-full-stack](https://github.com/0xJesu/vibe-coder-full-stack)
+
+This repository is private. A link alone does not give students access; the owner must grant each student (or their team) read permission. The owner has intentionally kept the repository private, and this project does not change its visibility. There is no open-source license, so the instructor should explicitly state what students may copy and whether they may redistribute any material. See [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
+
+Clone it after access has been granted:
+
+```bash
+git clone https://github.com/0xJesu/vibe-coder-full-stack.git
+```
 
 ## Start here
 
-1. Read [the three-session course](education/course/index.md) in order. It is designed for three one-hour classes.
-2. Copy the [starter project checklist](starter/README.md) into a new project, then fill in the requirements and architecture templates before asking an agent to code.
-3. Ask your coding agent to read [`AGENTS.md`](AGENTS.md) and select the relevant skill before each task. Codex and GitHub Copilot support the canonical `.agents/skills/` location; Claude Code reads the generated `.claude/skills/` mirror. Other tools may need their own configuration or a skill supplied explicitly.
-4. Work in small tasks using [the AI task loop](education/checklists/ai-task-loop.md). Require appropriate tests, an adversarial “try to break it” pass, and human review.
+1. **Get access and clone the kit.** Ask the instructor to grant GitHub read access if you cannot open the repository. Then clone it to a location your coding tool can access.
+2. **Choose a class path.** For the main goal—building, improving, and deploying an app—use the [three-session build-and-deploy course](education/course/build-and-deploy.md). The [three-session GitHub/Discord/AI/MCP course](education/course/index.md) is a separate foundations track.
+3. **Install the full kit into your app repository.** From the kit clone, preview the safe, no-overwrite install with `python3 scripts/install_kit.py --target /path/to/your-app --dry-run`. If the proposed files look right, run the same command without `--dry-run`. This copies the full skill library, a Claude/Cline-compatible skill mirror, learning references, and starter docs. Existing files are left untouched.
+4. **Ask for a read-only assessment first.** Follow [agent onboarding](docs/agent-onboarding.md) and have the agent inspect the app, name the relevant skill files it actually read, and prioritize improvements before editing.
+5. **Implement in small reviewed slices.** Use the app-specific documents in its `docs/` folder, run its checks, review the diff, and get explicit approval before publishing or deploying.
 
-## What is included
+## What the installer places in an app project
 
-- **Three practical classes:** GitHub and a small Discord bot; AI-assisted SDLC and software design; an MCP server and Inspector.
-- **A reusable project stack:** requirements, architecture, UI/UX, API, security, testing, DevOps, runbook, project-memory, and decision-record templates in `docs/` and `starter/`.
-- **Agent skills:** one quick skill for each of the 50 data/distributed-systems terms in the supplied X post, a 20-check UI-quality skill, and focused project skills for requirements, architecture, UI/API design, testing, security, DevOps, Discord, and MCP. Browse [the skill catalog](.agents/skills/README.md).
-- **Plain-language glossaries:** core software-delivery terms plus all 50 engineering topics, with examples and cautions.
-- **A UI-quality checklist:** the 20 chatbot checks from the supplied screenshot, converted into testable acceptance criteria.
+The installer makes both standard discovery locations available: `.agents/skills/` for compatible agents such as Codex, OpenCode, and Kilo Code, and `.claude/skills/` for Claude Code and Cline's compatible path. All skills are present for discovery; agents should read only the relevant skill instructions for a task instead of stuffing every full skill into one prompt. Lovable has a workspace Skills feature and reads a root `AGENTS.md`; see the tool-by-tool setup in [agent onboarding](docs/agent-onboarding.md).
 
-## A safe default architecture
+It also adds the kit's reference docs and lessons under `.vibe-kit/`, then creates app-specific starting documents under `docs/` for **requirements, architecture, design, API, testing, security, DevOps/deployment, and project memory**. It never replaces existing files. Have the agent fill these documents from the actual app and ask questions instead of inventing missing facts.
 
-Start with one well-structured application. Add one primary database only if persistence is actually needed; split into services or add queues, distributed caches, replicas, sharding, CQRS, or event sourcing only when a concrete requirement and measured evidence justify the extra complexity. The glossary and skills teach these as decision tools, not a mandatory shopping list.
+## What's in the kit
 
-```mermaid
-flowchart LR
-  U[Person] --> UI[Web page or Discord app]
-  UI --> APP[One application: routes, validation, business rules]
-  APP -. only if persistence is needed .-> DB[(Primary database)]
-  APP -. only when useful .-> Q[Queue]
-  Q -.-> W[Background worker]
-  W --> EXT[External service]
-  HOST[AI host] --> MCP[MCP server]
-  MCP --> APP
-```
+- **64 agent skills:** 14 practical workflow skills—including requirements, architecture, frontend/backend implementation, database design, UI/UX, APIs, security, tests, general delivery, and Cloudflare deployment—plus 50 focused engineering-topic skills.
+- **Project setup:** safe full-kit installer, tool onboarding, project-document starters, and templates for kickoff briefs, requirements, tests, and architecture decisions.
+- **Learning resources:** two distinct three-session course paths, plain-language glossaries, diagrams, and checklists, including a 20-point UI quality checklist.
+- **Runnable local examples:** a simulated Discord interaction and a local-only MCP server; neither needs production credentials.
+- **Validation:** repository structure/link checks, example suites, generated skill-mirror checks, and tests for the installer and skill packager.
 
-## How the skills work
+## How to use the skills well
 
-Skills are concise Markdown instructions for agents; they are not executable programs. Each folder contains a `SKILL.md` with standard YAML metadata and an actionable workflow. The canonical repository location is `.agents/skills/`, which Codex and GitHub Copilot support for project skills. Claude Code uses `.claude/skills/`; regenerate that mirror after skill edits with `python3 scripts/sync_skills.py`. Root `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and `.cursor/rules/` provide project-instruction entry points. Skill activation depends on the host, its settings, and the task; check current official docs and do not assume an unsupported tool loaded a file.
+A skill is a small Markdown workflow, not executable software and not a guarantee that an app is safe or correct. Give the agent access to the kit files, ask it to inspect the app, and select the narrowest useful skill set. A good first prompt asks for evidence from the repository and a prioritized improvement plan without editing; the learner chooses one change, then the agent implements and tests only that slice. Before deploying to Cloudflare, read `cloudflare-deployment` and `devops-delivery`, check the current Cloudflare docs, and require approval of the exact project, account, environment, branch/commit, and public exposure.
 
-For example: “Read `AGENTS.md` and the `race-conditions` skill. Inspect this code, explain whether the pattern applies, propose a small change, test it, then try to break it. Do not change production data.”
+For tools that cannot access the private repository, invite the learner, copy the files through an authorized account, or provide an owner-approved distribution. Do not ask an agent to fetch a private GitHub URL without access and assume it succeeded. Lovable imports skills from public GitHub URLs or ZIPs; a private-repository skill can be packaged with `python3 scripts/package_skill.py ui-ux-quality --output ./ui-ux-quality.skill.zip` and uploaded by someone with the necessary workspace permission. Generated `*.skill.zip` files are ignored by Git.
 
 ## Validate this kit
 
@@ -45,20 +48,19 @@ Use Python 3.10 or newer:
 
 ```bash
 python3 scripts/validate_repo.py
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+node --test examples/discord-bot/test/*.test.js
 ```
 
-Run the local Discord unit/E2E simulation and the MCP unit/integration suite (Node.js 20+ and `uv` required):
+For the MCP sample (Node.js 20+ and `uv` required):
 
 ```bash
-node --test examples/discord-bot/test/*.test.js
 uv sync --directory examples/mcp-server --locked
 uv run --directory examples/mcp-server python -m unittest discover -s tests -v
 ```
 
-The MCP integration suite issues five bounded concurrent synthetic calls only to the local stdio server. Passing checks are evidence, not proof of safety or correctness. Review the changes, security posture, dependencies, data handling, and deployment plan before release. Never use production credentials or customer data for course exercises or concurrency simulations.
+The MCP integration suite makes bounded synthetic calls only to a local stdio server. Passing checks are evidence, not proof of safety or correctness. Never use production credentials or customer data for course exercises or concurrency simulations.
 
 ## Reference sources
 
-The course links to the official [GitHub Hello World workflow](https://docs.github.com/en/get-started/using-github/hello-world), [Discord developer quick start](https://docs.discord.com/developers/quick-start/getting-started), [Agent Skills specification](https://agentskills.io/specification), [MCP server build tutorial](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server), and [MCP Inspector guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector). The 50-term list was supplied from the [X post](https://x.com/LoopandPixels/status/2113866553770840064); it is treated as a topic checklist, not as technical authority. The screenshot checks are reproduced in the linked UI checklist.
-
-For the complete source list and use notes, see [education/sources.md](education/sources.md). This is prepared as a private repository with no open-source license selected; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
+Tool setup and platform details are linked in [agent onboarding](docs/agent-onboarding.md) and the [Cloudflare deployment skill](.agents/skills/cloudflare-deployment/SKILL.md). The foundations course uses the [GitHub Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world), [Discord developer quick start](https://docs.discord.com/developers/quick-start/getting-started), [Agent Skills specification](https://agentskills.io/specification), [MCP server build tutorial](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server), and [MCP Inspector guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector). See [education/sources.md](education/sources.md) for the complete source list and use notes.

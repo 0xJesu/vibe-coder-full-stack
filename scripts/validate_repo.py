@@ -9,10 +9,11 @@ TERM_SKILLS = """
 race-conditions deadlocks database-transactions acid-properties isolation-levels optimistic-locking pessimistic-locking connection-pooling n-plus-one-queries database-indexes query-optimization explain-analyze foreign-key-constraints unique-constraints database-migrations zero-downtime-migrations read-replicas replication-lag database-sharding partitioning cache-invalidation redis-eviction cache-stampedes distributed-caching idempotency retry-mechanisms exponential-backoff jitter circuit-breakers rate-limiting load-balancing horizontal-scaling vertical-scaling reverse-proxies message-queues dead-letter-queues background-workers job-scheduling event-driven-architecture webhook-verification webhook-retries eventual-consistency distributed-transactions outbox-pattern cqrs event-sourcing backpressure graceful-shutdown health-checks distributed-tracing
 """.split()
 FOUNDATION_SKILLS = """
-vibe-project-builder requirements-planner system-architecture ui-ux-quality api-integrator test-and-adversary security-and-secrets devops-delivery discord-bot-builder mcp-server-builder
+vibe-project-builder requirements-planner system-architecture ui-ux-quality frontend-engineering backend-engineering database-design api-integrator test-and-adversary security-and-secrets devops-delivery cloudflare-deployment discord-bot-builder mcp-server-builder
 """.split()
 REQUIRED_FILES = [
     "README.md", "AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md",
+    "docs/agent-onboarding.md", "education/course/build-and-deploy.md",
     "education/course/index.md", "education/course/session-1.md",
     "education/course/session-2.md", "education/course/session-3.md",
     "education/glossary/distributed-systems-and-data.md",
@@ -27,7 +28,13 @@ REQUIRED_FILES = [
     "education/README.md", "education/diagrams/README.md",
     "education/diagrams/software-delivery-loop.png",
     "education/diagrams/mcp-local-architecture.png",
-    "scripts/sync_skills.py", "LICENSE-NOTICE.md",
+    "scripts/sync_skills.py", "scripts/install_kit.py", "scripts/package_skill.py",
+    "scripts/test_install_kit.py", "scripts/test_package_skill.py",
+    "starter/project-docs/requirements.md", "starter/project-docs/architecture.md",
+    "starter/project-docs/design.md", "starter/project-docs/api.md",
+    "starter/project-docs/testing.md", "starter/project-docs/security.md",
+    "starter/project-docs/devops.md", "starter/project-docs/memory.md",
+    "LICENSE-NOTICE.md",
 ]
 
 def fail(message: str) -> None:
@@ -68,6 +75,21 @@ for name in sorted(expected):
     if re.search(r"TODO|\[insert|<your |placeholder", text, re.I):
         fail(f"{name}: unresolved template placeholder")
 
+# Ensure the checked-in Claude/Cline-compatible copies match canonical skills.
+mirror_root = ROOT / ".claude" / "skills"
+for name in sorted(expected):
+    canonical = skill_root / name
+    mirror = mirror_root / name
+    if not mirror.is_dir():
+        fail(f"{name}: missing generated .claude/skills mirror")
+    canonical_files = {p.relative_to(canonical) for p in canonical.rglob("*") if p.is_file()}
+    mirror_files = {p.relative_to(mirror) for p in mirror.rglob("*") if p.is_file()}
+    if canonical_files != mirror_files:
+        fail(f"{name}: canonical and .claude mirror file lists differ")
+    for relative in canonical_files:
+        if (canonical / relative).read_bytes() != (mirror / relative).read_bytes():
+            fail(f"{name}: canonical and .claude mirror differ at {relative}")
+
 # Catch malformed Markdown links that point to missing local files. External links are left alone.
 link_errors = []
 for md in ROOT.rglob("*.md"):
@@ -89,5 +111,5 @@ for md in ROOT.rglob("*.md"):
 if link_errors:
     fail("broken local Markdown links:\n  " + "\n  ".join(link_errors))
 
-print(f"PASS: {len(REQUIRED_FILES)} required files, {len(expected)} Agent Skills, and local Markdown links verified.")
+print(f"PASS: {len(REQUIRED_FILES)} required files, {len(expected)} Agent Skills, generated mirrors, and local Markdown links verified.")
 print("Note: this structural check does not establish correctness, security, accessibility, or production readiness.")

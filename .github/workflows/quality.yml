@@ -21,6 +21,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Validate repository structure and local links
         run: python3 scripts/validate_repo.py
+      - name: Test full-kit installer and skill ZIP packager
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Test Discord unit and local end-to-end examples
         run: node --test examples/discord-bot/test/*.test.js
       - name: Install the locked local MCP example

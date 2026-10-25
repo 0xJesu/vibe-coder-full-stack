@@ -29,11 +29,12 @@ Read this file before changing code. Treat it as the project’s working agreeme
 
 ## Skills and project map
 
-- Canonical Agent Skills live in `.agents/skills/<skill-name>/SKILL.md`. Codex and GitHub Copilot support this project location. Claude Code skills are generated in `.claude/skills/`; after changing canonical skills, run `python3 scripts/sync_skills.py` and commit the updated mirror.
-- A skill is agent-readable guidance, not an executable program. Select a relevant skill by task, and verify the host actually loaded it; if another tool does not discover these folders, open the specific `SKILL.md` or configure its documented path.
-- Browse `.agents/skills/README.md` for the catalog. Do not apply high-complexity distributed-system patterns by default.
+- Canonical Agent Skills live in `.agents/skills/<skill-name>/SKILL.md`. Codex, OpenCode, and Kilo Code document support for this location. The generated `.claude/skills/` mirror is also used by Claude Code and is a compatible skill location for Cline. Check current official docs for other hosts; if discovery is unsupported or uncertain, open the exact skill file explicitly and do not claim it loaded automatically.
+- The full catalog is at `.agents/skills/README.md`. Choose skills by the task; do not load every skill in every context. For web apps, consider `frontend-engineering` with `ui-ux-quality`, `backend-engineering` when server code is needed, and `database-design` only when persistence is required. Use `cloudflare-deployment` with `devops-delivery` when preparing or making an approved Cloudflare release.
+- The complete kit can be copied into another project with `python3 scripts/install_kit.py --target /path/to/app`. Preview with `--dry-run`. The installer does not overwrite existing files; reconcile the generated `VIBE-KIT.md` with any existing `AGENTS.md` manually.
+- The student-facing tool/access instructions are in `docs/agent-onboarding.md`; the three-session app path is in `education/course/build-and-deploy.md`.
 - Course material is in `education/course/`; plain-language terms are in `education/glossary/`; acceptance checklists are in `education/checklists/`.
-- Project templates and reference documents are in `docs/` and `starter/`.
+- Project templates and reference documents are in `docs/`, `starter/`, and `starter/project-docs/`.
 
 ## Definition of done
 
