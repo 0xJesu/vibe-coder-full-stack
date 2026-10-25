@@ -1,0 +1,9 @@
+[project]
+name = "local-add-numbers-mcp"
+version = "0.1.0"
+description = "A local-only MCP server exposing a validated add_numbers tool"
+requires-python = ">=3.10"
+dependencies = ["mcp==2.3.0"]
+
+[tool.uv]
+package = false

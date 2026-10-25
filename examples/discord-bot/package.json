@@ -1,0 +1,8 @@
+{
+  "name": "discord-hello-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

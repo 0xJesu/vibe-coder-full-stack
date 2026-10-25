@@ -1,0 +1,11 @@
+flowchart TD
+    H[AI host] --> C[MCP client]
+    C <-->|protocol messages over local stdio| S[MCP server]
+    S --> T[Allowlisted tool: add_numbers]
+    T --> V[Validate a and b]
+    V --> F[Pure addition with no side effects]
+    F --> R[Result or clear validation error]
+    R --> S
+    S -. diagnostic logging only .-> E[Standard error / safe logger]
+    S -->|standard output carries protocol only| O[JSON-RPC messages]
+    B[No credentials, network, file access, deployment, or production data] -. boundary .-> S

@@ -1,0 +1,24 @@
+---
+name: jitter
+description: Use when many clients or workers could retry in synchrony and produce bursts against a recovering service.
+---
+
+# Jitter
+
+Use only when code and evidence warrant it: Apply random variation to an already bounded retry policy; choose a documented range and retain attempt limits and deadlines.
+
+## Safe workflow
+
+1. Inspect existing code, tests, data flow, and operational evidence; state the invariant.
+2. Decide if this pattern is needed; prefer the smallest fix over added infrastructure.
+3. Implement one compatible change using existing abstractions and documented behavior.
+4. Test normal, boundary, and relevant failure or concurrency cases.
+5. Adversarially try to break it: With seeded randomness or statistical tests, verify delays stay within bounds and retries spread across a population.
+6. Review the diff, observability, rollout, and rollback or recovery plan.
+
+**Verification:** Assert the intended invariant in tests. **Caution:** Jitter is not a substitute for backoff, load limits, or retry budgets; exact delay assertions can make tests brittle.
+
+## References
+
+- [Distributed systems and data glossary](../../../education/glossary/distributed-systems-and-data.md#28-jitter) — term definition and limitations.
+- [X source context](https://x.com/LoopandPixels/status/2113866553770840064) — context, not authority; verify claims against project behavior and primary documentation.

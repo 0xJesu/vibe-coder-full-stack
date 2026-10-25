@@ -1,0 +1,3 @@
+# GitHub Copilot instructions
+
+Before changing files, read `AGENTS.md` at the repository root and follow its safety, small-change, testing, adversarial-review, and reporting requirements. GitHub Copilot supports project skills in this repository's canonical `.agents/skills/` directory; choose and load the relevant skill rather than reading all 50 engineering-topic skills for every task. If it is not visibly available to your current Copilot host, open the skill file explicitly and do not claim it was automatically applied. Do not introduce distributed-system complexity without a documented requirement and measured need. Do not use production credentials or data in examples or tests.

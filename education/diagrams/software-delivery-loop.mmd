@@ -1,0 +1,13 @@
+flowchart TD
+    A[Understand the user and problem] --> B[Write small testable requirements]
+    B --> C[Sketch the simplest useful design]
+    C --> D[Plan one bounded task]
+    D --> E[Implement a small change with AI]
+    E --> F[Run relevant unit, integration, and end-to-end tests]
+    F --> G[Ask an adversarial reviewer to try to break it]
+    G --> H[Human reviews code, behavior, security, and accessibility]
+    H --> I{Human approves?}
+    I -- No: revise --> D
+    I -- Yes --> J[Release only with explicit approval]
+    J --> K[Observe, learn, and update project notes]
+    K --> A

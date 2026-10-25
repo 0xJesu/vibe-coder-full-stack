@@ -1,0 +1,5 @@
+---
+description: Shared project safety and implementation rules for this repository
+alwaysApply: true
+---
+Read `AGENTS.md` at the repository root before changing files. For each task, choose and read the applicable skill under `.agents/skills/` using `.agents/skills/README.md`. Keep changes small, test behavior at appropriate levels, perform an adversarial review, protect secrets and production data, and report what was and was not verified. Do not add distributed-system complexity without evidence that the requirements need it.

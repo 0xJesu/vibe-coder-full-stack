@@ -1,0 +1,24 @@
+---
+name: message-queues
+description: Use when work benefits from asynchronous buffering or producer-consumer decoupling beyond what a direct call can safely provide.
+---
+
+# Message Queues
+
+Use only when code and evidence warrant it: Confirm latency requirements and failure behavior; specify delivery, ordering, acknowledgement, duplicate, retention, and capacity expectations before choosing a queue.
+
+## Safe workflow
+
+1. Inspect existing code, tests, data flow, and operational evidence; state the invariant.
+2. Decide if this pattern is needed; prefer the smallest fix over added infrastructure.
+3. Implement one compatible change using existing abstractions and documented behavior.
+4. Test normal, boundary, and relevant failure or concurrency cases.
+5. Adversarially try to break it: Test duplicate delivery, consumer crash, backlog growth, poison messages, and recovery; verify producers handle queue unavailability.
+6. Review the diff, observability, rollout, and rollback or recovery plan.
+
+**Verification:** Assert the intended invariant in tests. **Caution:** Queues add operations and consistency complexity; do not add one merely to make code seem scalable.
+
+## References
+
+- [Distributed systems and data glossary](../../../education/glossary/distributed-systems-and-data.md#35-message-queues) — term definition and limitations.
+- [X source context](https://x.com/LoopandPixels/status/2113866553770840064) — context, not authority; verify claims against project behavior and primary documentation.
