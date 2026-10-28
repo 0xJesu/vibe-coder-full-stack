@@ -1,11 +1,13 @@
 ---
 name: reverse-proxies
-description: Use when routing client traffic through a gateway/proxy for backend selection, TLS handling, filtering, or request controls.
+description: Use when routing client traffic through reverse proxies or API gateways for backend selection, TLS handling, filtering, or request controls.
 ---
 
 # Reverse Proxies
 
 Use only when code and evidence warrant it: Inspect current network path, trust boundaries, headers, TLS ownership, timeouts, body limits, and client-IP handling. Add only functions required by the system.
+
+For API gateways, identify required per-route policies such as authentication integration, quotas/rate limits, version routing, or request/response transformations. Assign enforcement deliberately between gateway and application; keep business authorization enforced by the application and avoid duplicating policy without a clear boundary.
 
 ## Safe workflow
 

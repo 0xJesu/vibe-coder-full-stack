@@ -1,6 +1,6 @@
 ---
 name: api-integrator
-description: Integrate an application with an external or internal API using explicit contracts, boundary validation, safe authentication, and resilient tests. Use when adding, changing, or troubleshooting an API client or endpoint.
+description: Integrate an application with an external or internal API using explicit contracts, boundary validation, safe authentication, timeout configuration, and resilient tests. Use when adding, changing, or troubleshooting an API client or endpoint.
 ---
 
 # API Integrator

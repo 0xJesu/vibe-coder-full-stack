@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: Implement or review server-side application behavior, routes, business logic, authentication, authorization, data access, and integrations. Use when a requirement truly needs server-side code; pair with api-integrator for external API contracts.
+description: Implement or review server-side application behavior, routes, business logic, authentication, authorization, data access, integrations, CORS/preflight, and server resource lifecycle or memory leaks. Use when a requirement truly needs server-side code; pair with api-integrator for external API contracts.
 ---
 
 # Backend Engineering
@@ -16,6 +16,11 @@ Do not add a backend, database, queue, or serverless function unless an agreed r
 7. **Protect configuration and secrets.** Keep privileged credentials server-side and in an approved secret store. Use least privilege, separate environments, redact logs, and ensure secrets are absent from source, examples, CI output, and browser bundles.
 8. **Test the boundaries.** Test valid and invalid input, unauthenticated and unauthorized calls, not-found/conflict cases, dependency failures, and persistence behavior. Use isolated synthetic fixtures; never point a test or load script at production without explicit authorization.
 9. **Review and teach.** Run relevant tests and type/build checks; inspect response codes and data returned to clients. Explain the data flow, permission checks, persistence choices, and remaining risks in plain language.
+
+## Cross-origin and resource lifecycle checks
+
+- **CORS:** Configure only required trusted origins, methods, and headers. For credentialed requests, return a specific allowed origin rather than `*`; handle `OPTIONS` preflight intentionally. CORS controls browser access to responses, not authentication or authorization. Test allowed and rejected origins, credentialed requests, and preflight responses.
+- **Memory leaks:** For suspected memory leaks or sustained heap growth, inspect ownership and cleanup of listeners, timers, observers, streams, sockets, buffers, and task references. Reproduce repeated work with bounded synthetic input, then compare retained heap and resource counts after cleanup; bound long-lived caches and queues.
 
 ## Verification checklist
 

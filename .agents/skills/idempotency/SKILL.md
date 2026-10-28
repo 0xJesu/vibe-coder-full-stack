@@ -1,6 +1,6 @@
 ---
 name: idempotency
-description: Use when requests, jobs, or callbacks may be delivered more than once and duplicate effects would be harmful.
+description: Use when requests, jobs, or callbacks may be delivered more than once and duplicate effects would be harmful; design idempotency keys, including an Idempotency-Key header where appropriate.
 ---
 
 # Idempotency

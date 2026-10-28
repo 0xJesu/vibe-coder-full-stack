@@ -36,6 +36,12 @@ REQUIRED_FILES = [
     "starter/project-docs/devops.md", "starter/project-docs/memory.md",
     "LICENSE-NOTICE.md",
 ]
+CHECKLIST_TOPICS = [
+    "Idempotency Keys", "Rate Limiting", "Reverse Proxies", "Connection Pooling",
+    "N+1 Queries", "Caching Strategies", "Cache Invalidation", "Load Balancing",
+    "API Gateways", "Timeouts", "Retries", "Exponential Backoff", "Circuit Breakers",
+    "Race Conditions", "Deadlocks", "Memory Leaks", "Webhooks", "CORS", "Secrets Management",
+]
 
 def fail(message: str) -> None:
     print(f"FAIL: {message}")
@@ -90,6 +96,11 @@ for name in sorted(expected):
         if (canonical / relative).read_bytes() != (mirror / relative).read_bytes():
             fail(f"{name}: canonical and .claude mirror differ at {relative}")
 
+catalog_text = (skill_root / "README.md").read_text(encoding="utf-8").casefold()
+missing_catalog_topics = [topic for topic in CHECKLIST_TOPICS if topic.casefold() not in catalog_text]
+if missing_catalog_topics:
+    fail("skills catalog is missing checklist topics: " + ", ".join(missing_catalog_topics))
+
 # Catch malformed Markdown links that point to missing local files. External links are left alone.
 link_errors = []
 for md in ROOT.rglob("*.md"):
@@ -111,5 +122,5 @@ for md in ROOT.rglob("*.md"):
 if link_errors:
     fail("broken local Markdown links:\n  " + "\n  ".join(link_errors))
 
-print(f"PASS: {len(REQUIRED_FILES)} required files, {len(expected)} Agent Skills, generated mirrors, and local Markdown links verified.")
+print(f"PASS: {len(REQUIRED_FILES)} required files, {len(expected)} Agent Skills, {len(CHECKLIST_TOPICS)} checklist topics, generated mirrors, and local Markdown links verified.")
 print("Note: this structural check does not establish correctness, security, accessibility, or production readiness.")

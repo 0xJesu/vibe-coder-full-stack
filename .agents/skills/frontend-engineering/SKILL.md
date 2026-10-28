@@ -1,6 +1,6 @@
 ---
 name: frontend-engineering
-description: Implement or refactor a web application's frontend code, components, routing, forms, client state, and browser behavior. Use alongside ui-ux-quality when building or changing an interface; follow the app's existing framework and design system.
+description: Implement or refactor a web application's frontend code, components, routing, forms, client state, browser behavior, and client-side memory leaks. Use alongside ui-ux-quality when building or changing an interface; follow the app's existing framework and design system.
 ---
 
 # Frontend Engineering
@@ -12,7 +12,7 @@ Use this skill for frontend implementation, and pair it with `ui-ux-quality` for
 3. **Keep boundaries clear.** Keep reusable UI components focused; keep domain behavior out of decorative components; avoid duplicate sources of truth. Use existing state and data-fetching patterns. Add abstractions only when repeated use or complexity justifies them.
 4. **Build all relevant states.** Consider loading, empty, success, error/recovery, disabled, and long-content cases. Preserve user input after recoverable errors. Use semantic HTML and correctly named controls; ensure keyboard access, visible focus, mobile/touch usability, and non-color status cues.
 5. **Protect the client boundary.** Treat browser input and API responses as untrusted. Never put private credentials, privileged API keys, or server-only logic in browser code. Avoid collecting or logging more user data than the feature needs.
-6. **Keep browser behavior efficient.** Follow existing asset and rendering conventions. Avoid unnecessary global state, duplicate requests, blocking large assets, and expensive work on every render. Measure before adding caching, complex state frameworks, or performance machinery.
+6. **Keep browser behavior efficient.** Follow existing asset and rendering conventions. Avoid unnecessary global state, duplicate requests, blocking large assets, and expensive work on every render. Measure before adding caching, complex state frameworks, or performance machinery. Pair listeners, subscriptions, timers, observers, streams, and object URLs with cleanup at the component or route lifecycle that owns them; investigate sustained heap growth across repeated mount/use/unmount cycles rather than relying on one snapshot.
 7. **Test proportionately.** Add or update component/unit tests for local behavior and browser/end-to-end checks for a key user flow where the project supports them. Check responsive sizes, keyboard navigation, browser console, and accessibility tooling for the changed route.
 8. **Review and explain.** Compare implementation with design and acceptance criteria, inspect the diff for dead controls and accidental visual regressions, run the relevant scripts, and explain what remains unverified in plain language.
 
